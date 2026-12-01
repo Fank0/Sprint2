@@ -16,6 +16,7 @@ public class ScreenRestart implements Screen {
 
     MovingBackground background;
     TextButton buttonRestart;
+    TextButton buttonMenu;
     PointCounter pointCounter;
 
     int gamePoints;
@@ -23,8 +24,9 @@ public class ScreenRestart implements Screen {
     public ScreenRestart(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
 
-        pointCounter = new PointCounter(750, 530);
-        buttonRestart = new TextButton(100, 400, "Restart");
+        pointCounter = new PointCounter(405, 560);
+        buttonRestart = new TextButton(405, 320, "Restart");
+        buttonMenu = new TextButton(405, 120, "Menu");
         background = new MovingBackground("backgrounds/restart_bg.png");
     }
 
@@ -45,6 +47,9 @@ public class ScreenRestart implements Screen {
             if (buttonRestart.isHit((int) touch.x, (int) touch.y)) {
                 myGdxGame.setScreen(myGdxGame.screenGame);
             }
+            if (buttonMenu.isHit((int) touch.x, (int) touch.y)) {
+                myGdxGame.setScreen(myGdxGame.screenStart);
+            }
         }
 
         ScreenUtils.clear(1, 0, 0, 1);
@@ -54,6 +59,7 @@ public class ScreenRestart implements Screen {
 
         background.draw(myGdxGame.batch);
         buttonRestart.draw(myGdxGame.batch);
+        buttonMenu.draw(myGdxGame.batch);
         pointCounter.draw(myGdxGame.batch, gamePoints);
 
         myGdxGame.batch.end();
@@ -83,5 +89,6 @@ public class ScreenRestart implements Screen {
     public void dispose() {
         background.dispose();
         buttonRestart.dispose();
+        buttonMenu.dispose();
     }
 }

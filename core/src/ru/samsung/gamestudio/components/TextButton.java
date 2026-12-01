@@ -19,6 +19,10 @@ public class TextButton {
     int textWidth, textHeight;
 
     public TextButton(int x, int y, String text) {
+        this(x, y, text, 470, 170);
+    }
+
+    public TextButton(int x, int y, String text, int buttonWidth, int buttonHeight) {
         this.text = text;
         this.x = x;
         this.y = y;
@@ -32,8 +36,8 @@ public class TextButton {
         textHeight = (int) gl.height;
 
         texture = new Texture("button_bg.png");
-        buttonWidth = texture.getWidth();
-        buttonHeight = texture.getHeight();
+        this.buttonWidth = buttonWidth;
+        this.buttonHeight = buttonHeight;
 
         textX = x + (buttonWidth - textWidth) / 2;
         textY = y + (buttonHeight + textHeight) / 2;

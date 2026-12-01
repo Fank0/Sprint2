@@ -15,7 +15,8 @@ public class Tube {
 
     Random random;
 
-    int x, gapY;
+    float x;
+    int gapY;
     int distanceBetweenTubes;
 
     boolean isPointReceived;
@@ -44,8 +45,8 @@ public class Tube {
         batch.draw(textureDownTube, x, gapY - gapHeight / 2 - height, width, height);
     }
 
-    public void move() {
-        x -= speed;
+    public void move(float delta, float levelSpeed) {
+        x -= speed * levelSpeed * delta * 60;
         if (x < -width) {
             isPointReceived = false;
             x = SCR_WIDTH + distanceBetweenTubes;

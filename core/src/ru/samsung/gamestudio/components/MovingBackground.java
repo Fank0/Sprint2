@@ -9,7 +9,7 @@ public class MovingBackground {
 
     Texture texture;
 
-    int texture1X, texture2X;
+    float texture1X, texture2X;
     int speed = 3;
 
     public MovingBackground(String pathToTexture) {
@@ -18,9 +18,9 @@ public class MovingBackground {
         texture = new Texture(pathToTexture);
     }
 
-    public void move() {
-        texture1X -= speed;
-        texture2X -= speed;
+    public void move(float delta, float levelSpeed) {
+        texture1X -= speed * levelSpeed * delta * 60;
+        texture2X -= speed * levelSpeed * delta * 60;
 
         if (texture1X <= -MyGdxGame.SCR_WIDTH) {
             texture1X = MyGdxGame.SCR_WIDTH;

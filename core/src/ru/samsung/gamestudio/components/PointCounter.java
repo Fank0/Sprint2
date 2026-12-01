@@ -22,6 +22,10 @@ public class PointCounter {
         font.draw(batch, "Score: " + countOfPoints, x, y);
     }
 
+    public void drawText(Batch batch, String text) {
+        font.draw(batch, text, x, y);
+    }
+
     public void dispose() {
         font.dispose();
     }

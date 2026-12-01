@@ -7,11 +7,11 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 
 public class Bird {
 
-    int x, y;
+    float x, y;
     int width, height;
 
     int speed;
-    int jumpHeight;
+    float jumpHeight;
     final int maxHeightOfJump = 100;
     boolean jump = true;
 
@@ -38,20 +38,24 @@ public class Bird {
         this.y = y;
     }
 
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+
     public void onClick() {
         jump = true;
         jumpHeight = maxHeightOfJump + y;
     }
 
-    public void fly() {
+    public void fly(float delta) {
         if (y >= jumpHeight) {
             jump = false;
         }
 
         if (jump) {
-            y += speed;
+            y += speed * delta * 60;
         } else {
-            y -= speed;
+            y -= speed * delta * 60;
         }
     }
 
